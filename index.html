@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ea">
+<title>PJOK - Materi dan Simulasi Ujian</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1f1d;--mut:#6b6f69;--line:#ddd8cb;--card:#fffdf8;--a:#1f3a2e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f5f2ea;background:color-mix(in srgb,var(--a) 6%,#f5f2ea);color:var(--ink);font:16px/1.7 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;transition:background .6s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(28,31,29,.035) 119px 120px)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0;letter-spacing:-.015em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+#pb{position:fixed;top:0;left:0;height:3px;width:0;background:var(--a);z-index:9;transition:opacity .3s}
+.app{max-width:700px;margin:0 auto;padding:0 22px calc(60px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 0 8px}
+.brand{font:italic 500 22px Fraunces,Georgia,serif;color:var(--a)}
+.tb{padding:8px 16px;border:1.5px solid var(--a);border-radius:99px;font-size:14px;font-weight:700;color:var(--a);transition:background .25s,color .25s}
+.tb:hover,.tb:active{background:var(--a);color:#fff}
+main>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.kick{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+svg{display:block}
+.draw *{stroke-dasharray:100;stroke-dashoffset:100;animation:dr 1.8s cubic-bezier(.5,0,.2,1) .25s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.hero{position:relative;padding:30px 0 24px}
+.court{position:absolute;right:-8px;top:6px;width:min(58%,300px);color:var(--a);opacity:.28;z-index:-1;stroke-width:1.6}
+.hero h1{font-size:clamp(38px,10vw,62px);line-height:1.05;max-width:560px}
+.sub{margin:16px 0 0;color:var(--mut);max-width:460px}
+.row{display:grid;grid-template-columns:46px 1fr 56px;align-items:center;width:100%;text-align:left;padding:18px 0;border-top:1px solid var(--line);animation:rise .6s both;transition:padding .3s}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row .num{font:italic 400 22px Fraunces,Georgia,serif;color:var(--r)}
+.row b{display:block;font:500 23px/1.2 Fraunces,Georgia,serif}
+.row small,.mix small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.ico{width:56px;height:34px;color:var(--r);opacity:.55;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+@media(hover:hover){.row:hover{padding-left:10px}.row:hover .ico{opacity:1;transform:rotate(-8deg) scale(1.15)}}
+.row:active{background:rgba(0,0,0,.03)}
+.mix{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin-top:30px;padding:22px;background:var(--a);color:#fff;border-radius:20px;position:relative;overflow:hidden;transition:transform .2s}
+.mix b{font:500 22px Fraunces,Georgia,serif}.mix small,.mix i{color:rgba(255,255,255,.75)}.mix i{font-style:normal;transition:transform .3s}
+.mix::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4s 1s infinite}
+@keyframes shine{50%,100%{transform:translateX(130%)}}
+@media(hover:hover){.mix:hover i{transform:translateX(6px)}}
+.mix:active,.go:active,.opt:active:not(:disabled){transform:scale(.98)}
+.strip{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:0 -22px;padding:6px 22px;background:rgba(245,242,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;min-height:44px;padding:0 14px;font-size:14px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+.strip button.on{color:var(--r);border-color:var(--r)}
+.ch{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:28px 0 22px;overflow:hidden}
+.ch h1{font-size:clamp(40px,11vw,66px);line-height:1.04;color:var(--a)}
+.gn{position:absolute;right:-6px;top:-18px;font:italic 400 clamp(130px,34vw,200px)/1 Fraunces,Georgia,serif;color:var(--a);opacity:.07;pointer-events:none}
+.dec{flex:none;width:clamp(90px,26vw,140px);color:var(--a);stroke-width:2.2;cursor:pointer}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.fact{text-align:left;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:14px;padding:12px 16px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.fact:active{transform:scale(.95)}
+.fact.pop{animation:fp .55s}
+@keyframes fp{40%{transform:translateY(-4px);box-shadow:0 10px 18px -10px var(--a)}}
+.fact small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.fact b{display:block;font:500 21px/1.25 Fraunces,Georgia,serif;margin-top:2px}
+.sheet{counter-reset:s}
+.sheet section{counter-increment:s}
+.sheet section h2{font-size:26px;margin:36px 0 12px;display:flex;align-items:baseline;gap:12px}
+.sheet section h2::before{content:counter(s,decimal-leading-zero);font:italic 400 17px Fraunces,Georgia,serif;color:var(--a)}
+.lead{margin:0 0 14px;font:400 21px/1.55 Fraunces,Georgia,serif}
+.lead::first-letter{float:left;font-size:3.3em;line-height:.8;padding:6px 8px 0 0;color:var(--a)}
+ul{margin:0;padding:0;list-style:none}
+li{position:relative;padding:0 0 10px 22px}
+li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--a)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cta{margin-top:44px;padding:28px 24px;background:var(--a);color:#fff;border-radius:24px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:18px solid rgba(255,255,255,.07)}
+.cta h2{margin:0 0 8px;font-size:28px}.cta p{opacity:.85;margin:0 0 20px}
+.go{display:block;width:100%;min-height:54px;padding:14px 22px;border-radius:99px;background:var(--a);color:#fff;font-weight:700;transition:transform .2s}
+.cta .go{background:#fff;color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);font-weight:700;font-size:15px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .25s}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--r)}
+.chip:hover{border-color:var(--r)}.chip:active{transform:scale(.94)}
+.more{margin-top:30px}
+.ghost{display:block;width:100%;min-height:54px;border-radius:99px;border:1.5px solid var(--line);font-weight:700}
+.qh{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 8px;font-size:14px;font-weight:700;color:var(--mut)}
+.qh .x{width:44px;height:44px;margin-left:-12px;font-size:18px}
+.pgs{flex:1;height:4px;background:var(--line);border-radius:9px;overflow:hidden}
+.pgs b{display:block;height:100%;background:var(--a);transition:width .7s cubic-bezier(.3,1,.4,1)}
+.stk{color:var(--a);transition:transform .3s}.stk.hot{transform:scale(1.15)}
+.qa h2{font-size:clamp(25px,6vw,34px);line-height:1.25;margin:18px 0 22px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--r)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;min-height:58px;padding:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-weight:600;animation:rise .5s both;transition:transform .2s,border-color .25s,background .25s,opacity .25s}
+.opt span{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--line);border-radius:50%;font-size:13px;transition:.25s}
+@media(hover:hover){.opt:hover:not(:disabled){border-color:var(--a)}}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e4efe6;border-color:#3d7a52;animation:okp .7s}.opt.ok span{background:#3d7a52;border-color:#3d7a52;color:#fff}
+.opt.no{background:#f7e5e0;border-color:#b4533f;animation:sk .4s}.opt.no span{background:#b4533f;border-color:#b4533f;color:#fff}
+.opt.dim{opacity:.5}
+@keyframes okp{0%{box-shadow:0 0 0 0 rgba(61,122,82,.5)}100%{box-shadow:0 0 0 14px rgba(61,122,82,0)}}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:18px;padding:20px;background:var(--card);border-radius:18px;border-left:5px solid;animation:rise .45s both}
+.fb.ok{border-color:#3d7a52}.fb.no{border-color:#b4533f}
+.fb strong{font:500 22px Fraunces,Georgia,serif}.fb p{margin:6px 0 16px}
+.res{text-align:center;padding:36px 0 10px}
+.ring{position:relative;width:200px;height:200px;margin:12px auto}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .t{stroke:var(--line)}.ring .v{stroke:var(--a);transition:stroke-dashoffset 1.6s cubic-bezier(.3,1,.4,1)}
+.ring strong{position:absolute;inset:0;display:grid;place-items:center;font:500 68px Fraunces,Georgia,serif;color:var(--a)}
+.rank{font:italic 400 24px Fraunces,Georgia,serif}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stat{padding:14px 4px;border-left:1px solid var(--line)}.stat:first-child{border:0}
+.stat b{display:block;font:500 24px Fraunces,Georgia,serif}.stat small{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px;text-align:left}
+.panel h2{font-size:23px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;margin:12px 0;font-size:14px;font-weight:700}
+.bar i{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--c);border-radius:9px;transition:width 1.3s cubic-bezier(.3,1,.4,1)}
+summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700}
+.rvi{padding:12px 0;border-top:1px solid var(--line)}.rvi p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.acts{display:grid;gap:10px;margin-top:20px}
+@media(min-width:520px){.acts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw *{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<div class="app"><div class="top"><button class="brand" id="brand">PJOK</button><button class="tb" id="tb">Ujian 50 soal</button></div><main id="m"></main></div>
+<script>
+/* DATA: materi (m) dan soal (q). Soal: [pertanyaan, [pilihan], index benar, pembahasan]. Pilihan diacak otomatis. */
+const D=[
+{id:'basket',n:'Bola basket',s:'Pengertian, ukuran, teknik',c:'#b4572a',
+f:[['Lapangan','28 × 15 m'],['Tinggi ring','3,05 m'],['Garis 3 poin','6,75 m'],['Waktu','4 × 10 menit'],['Pemain','5 per tim'],['Diameter ring','45 cm']],
+m:[['Pengertian',['Bola basket adalah permainan beregu yang dimainkan dua tim, masing-masing 5 pemain di lapangan. Tujuannya memasukkan bola ke keranjang lawan sebanyak mungkin dan mencegah lawan mencetak poin.','Tujuan akhir: mengumpulkan poin lebih banyak daripada lawan sampai waktu habis.','Ciri khas: bola dimainkan dengan tangan, dipindahkan dengan cara dioper atau digiring (dribble), dan dicetak lewat tembakan ke ring yang tergantung di atas.','Macam permainan: basket 5 lawan 5 (standar) dan basket 3x3 yang dimainkan di setengah lapangan dan kini juga dipertandingkan di Olimpiade.','Manfaat: melatih kelincahan, daya tahan, koordinasi tangan dan mata, serta kerja sama tim.']],
+['Sejarah singkat',['Diciptakan Dr. James Naismith, guru pendidikan jasmani di Springfield, Massachusetts (AS), tahun 1891.','Pertama kali dipertandingkan di Olimpiade Berlin 1936.','Di Indonesia dikenal lewat sekolah-sekolah Belanda, lalu dipertandingkan di PON I Solo tahun 1948.']],
+['Organisasi',['FIBA (Fédération Internationale de Basketball): induk organisasi dunia, berdiri 1932.','PERBASI (Persatuan Bola Basket Seluruh Indonesia): induk organisasi nasional, berdiri 23 Oktober 1951.']],
+['Macam dan cara teknik dasar',['Mengoper: chest pass (setinggi dada), bounce pass (memantul di lantai), overhead pass (dari atas kepala).','Menggiring (dribble): bola dipantulkan dengan ujung jari, kepala tegak.','Menembak: set shot, jump shot, dan lay-up (tembakan sambil melangkah dekat ring).','Pivot: berputar dengan satu kaki tetap sebagai poros.']],
+['Peraturan pokok',['Tembakan biasa bernilai 2 poin, dari luar garis tiga angka 3 poin, lemparan bebas 1 poin.','Pelanggaran umum: travelling (membawa bola berjalan tanpa menggiring), double dribble (menggiring dua kali), dan tiga detik di area terlarang.']]],
+q:[['Tinggi ring basket dari lantai adalah...',['2,75 m','3,05 m','3,50 m','2,43 m'],1,'Ring berada 3,05 m dari lantai. 2,43 m adalah tinggi net voli putra, jadi jangan tertukar.'],
+['Pencipta permainan bola basket adalah...',['William G. Morgan','Jules Rimet','James Naismith','Soeratin'],2,'Basket diciptakan James Naismith (1891). Morgan menciptakan voli, Jules Rimet menggagas Piala Dunia sepak bola, Soeratin mendirikan PSSI.'],
+['Induk organisasi bola basket di Indonesia adalah...',['PBVSI','PERBASI','PSSI','PBSI'],1,'PERBASI untuk basket. PBVSI untuk voli, PSSI sepak bola, PBSI bulu tangkis.'],
+['Ukuran lapangan basket standar FIBA adalah...',['18 × 9 m','28 × 15 m','105 × 68 m','13,40 × 6,10 m'],1,'Lapangan basket 28 × 15 m. Ukuran 18 × 9 m milik lapangan voli, dan 13,40 × 6,10 m milik bulu tangkis.'],
+['Tembakan masuk dari luar garis tiga angka bernilai...',['1 poin','2 poin','3 poin','4 poin'],2,'Dari luar garis 3 angka bernilai 3 poin. Tembakan biasa 2 poin, lemparan bebas 1 poin.'],
+['Cara menggiring bola yang benar adalah memantulkan bola dengan...',['Telapak tangan datar','Ujung-ujung jari','Kepalan tangan','Dua tangan sekaligus'],1,'Ujung jari memberi kontrol arah dan kekuatan pantulan. Telapak datar sulit dikendalikan, dan menggiring dengan dua tangan termasuk double dribble (pelanggaran).'],
+['Setiap tim basket bermain dengan... pemain di lapangan.',['3','5','6','11'],1,'Satu tim basket 5 pemain. Angka 6 milik voli dan 11 milik sepak bola.'],
+['Diameter ring basket adalah...',['30 cm','45 cm','60 cm','75 cm'],1,'Ring berdiameter 45 cm, cukup lebar untuk bola yang berdiameter sekitar 24 cm.'],
+['Operan setinggi dada dengan dua tangan disebut...',['Chest pass','Bounce pass','Overhead pass','Lay-up'],0,'Chest pass dilepas dari depan dada. Bounce pass memantul di lantai, overhead pass dari atas kepala.'],
+['Satu pertandingan basket FIBA dimainkan selama...',['2 × 45 menit','4 × 10 menit','3 × 20 menit','2 × 20 menit'],1,'Basket terdiri dari 4 kuarter × 10 menit. Format 2 × 45 menit adalah sepak bola.']]},
+{id:'voli',n:'Bola voli',s:'Pengertian, ukuran, teknik',c:'#2c5d8f',
+f:[['Lapangan','18 × 9 m'],['Net putra','2,43 m'],['Net putri','2,24 m'],['Pemain','6 per tim'],['Sentuhan','maks. 3 kali'],['Lebar net','1 m']],
+m:[['Pengertian',['Bola voli adalah permainan beregu yang dimainkan dua tim yang dipisahkan net. Tiap tim berusaha menjatuhkan bola ke lapangan lawan sambil mencegah bola jatuh di lapangan sendiri.','Ciri khas: bola tidak boleh ditahan, dibawa, atau dilempar. Bola harus dipantulkan dengan cepat menggunakan bagian tubuh, terutama tangan dan lengan.','Macam permainan: bola voli indoor (6 pemain per tim) dan bola voli pantai (2 pemain per tim di lapangan pasir).','Peran dalam tim: penerima bola, pengumpan (setter), dan penyerang (smasher) memiliki tugas masing-masing sehingga kerja sama sangat menentukan.','Manfaat: melatih ketepatan, kelincahan, daya ledak tungkai, dan kerja sama.']],
+['Sejarah singkat',['Diciptakan William G. Morgan pada 9 Februari 1895 di Holyoke, Massachusetts (AS), sebagai olahraga yang lebih ringan daripada basket.','Nama awalnya Mintonette, lalu berubah menjadi volleyball.','Di Indonesia voli dipertandingkan di PON II tahun 1951.']],
+['Organisasi',['FIVB (Fédération Internationale de Volleyball): induk organisasi dunia, berdiri 1947 di Paris.','PBVSI (Persatuan Bola Voli Seluruh Indonesia): berdiri 22 Januari 1955 di Jakarta.']],
+['Macam dan cara teknik dasar',['Servis: bawah dan atas, untuk memulai permainan.','Passing bawah: kedua lengan lurus dan rapat, dipakai menerima servis dan smash.','Passing atas: jari membentuk mangkuk di depan dahi, dipakai mengumpan.','Smash: meloncat dan memukul bola keras dari atas net.','Block: membendung serangan lawan di dekat net.']],
+['Peraturan pokok',['Sistem rally point: satu set sampai 25 poin dengan selisih 2; pemenang adalah tim yang menang 3 dari 5 set (set kelima sampai 15 poin).','Rotasi posisi searah jarum jam. Satu pemain tidak boleh memantulkan bola dua kali berturut-turut.']]],
+q:[['Tinggi net bola voli putra adalah...',['2,24 m','2,43 m','2,55 m','1,55 m'],1,'Net putra 2,43 m dan putri 2,24 m. Angka 2,55 m adalah tinggi tiang net, sedangkan 1,55 m tinggi net bulu tangkis.'],
+['Pencipta permainan bola voli adalah...',['James Naismith','William G. Morgan','Soeratin','Jules Rimet'],1,'William G. Morgan menciptakannya tahun 1895 dengan nama Mintonette. Naismith adalah pencipta basket.'],
+['Induk organisasi bola voli Indonesia adalah...',['PBVSI','PERBASI','PSSI','PBSI'],0,'PBVSI berdiri 22 Januari 1955 di Jakarta. Organisasi dunianya adalah FIVB.'],
+['Teknik yang tepat untuk menerima servis keras adalah...',['Passing atas','Passing bawah','Smash','Servis atas'],1,'Passing bawah memakai lengan bawah yang lebar dan stabil sehingga cocok untuk bola keras. Passing atas dipakai mengumpan, bukan menerima bola keras.'],
+['Setiap tim voli maksimal menyentuh bola sebanyak... sebelum bola harus dikembalikan.',['2 kali','3 kali','4 kali','5 kali'],1,'Maksimal 3 sentuhan per tim. Pemain yang sama juga tidak boleh menyentuh bola dua kali berturut-turut.'],
+['Ukuran lapangan bola voli adalah...',['18 × 9 m','28 × 15 m','13,40 × 6,10 m','16 × 8 m'],0,'Lapangan voli 18 × 9 m, dibelah net menjadi dua bagian sama besar (masing-masing 9 × 9 m).'],
+['Nama awal permainan bola voli adalah...',['Mintonette','Volleyball','Basketball','Poona'],0,'Morgan awalnya menamai permainannya Mintonette, baru kemudian berubah jadi volleyball. Poona adalah asal bulu tangkis.'],
+['Pukulan keras dari atas net ke daerah lawan disebut...',['Block','Smash','Passing bawah','Servis bawah'],1,'Smash memukul bola keras dari atas net. Block justru membendung serangan di dekat net.'],
+['Passing atas dalam voli terutama dipakai untuk...',['Mengumpan','Menerima servis keras','Membendung smash','Memulai permainan'],0,'Jari membentuk mangkuk sehingga arah umpan halus dan akurat. Menerima bola keras memakai passing bawah, memulai permainan dengan servis.'],
+['Rotasi posisi pemain voli dilakukan...',['Berlawanan jarum jam','Searah jarum jam','Bebas sesuai keinginan','Tidak ada rotasi'],1,'Tim yang merebut hak servis berotasi searah jarum jam.']]},
+{id:'bola',n:'Sepak bola',s:'Pengertian, ukuran, teknik',c:'#2f6b4a',
+f:[['Lapangan','90–120 × 45–90 m'],['Gawang','7,32 × 2,44 m'],['Pemain','11 per tim'],['Waktu','2 × 45 menit'],['Bola','ukuran 5'],['Titik penalti','11 m']],
+m:[['Pengertian',['Sepak bola adalah permainan beregu yang dimainkan dua tim, masing-masing 11 pemain termasuk penjaga gawang. Tujuannya memasukkan bola ke gawang lawan sebanyak mungkin dan menjaga gawang sendiri agar tidak kebobolan.','Ciri khas: bola dimainkan dengan kaki dan bagian tubuh lain kecuali tangan dan lengan. Hanya penjaga gawang yang boleh memegang bola di area penalti sendiri.','Pemenang: tim yang mencetak gol terbanyak dalam waktu normal.','Macam permainan: sepak bola 11 lawan 11, futsal (5 lawan 5 di dalam ruangan), dan sepak bola mini.','Manfaat: melatih daya tahan, kecepatan, koordinasi kaki, dan kerja sama tim.']],
+['Sejarah singkat',['Sepak bola modern berkembang di Inggris pada abad ke-19.','FIFA berdiri 21 Mei 1904. Piala Dunia pertama digelar tahun 1930 di Uruguay atas gagasan Jules Rimet.']],
+['Organisasi',['FIFA (Fédération Internationale de Football Association): induk organisasi dunia.','PSSI (Persatuan Sepak Bola Seluruh Indonesia): berdiri 19 April 1930 di Yogyakarta, ketua pertama Ir. Soeratin Sosrosoegondo, anggota FIFA sejak 1952.']],
+['Macam dan cara teknik dasar',['Menendang: kaki bagian dalam (operan pendek, akurat), punggung kaki (keras dan jauh), kaki bagian luar (membelokkan bola).','Menghentikan bola: dengan telapak kaki, paha, atau dada.','Menyundul (heading): bola dikenai dahi.','Menggiring (dribbling): bola didorong terkendali dengan kaki.','Lemparan ke dalam: dua tangan dari belakang kepala, kedua kaki menyentuh tanah.','Penjaga gawang: menangkap, menepis, dan melempar bola.']],
+['Peraturan pokok',['Offside, handball, tendangan bebas, dan tendangan penalti (pelanggaran di area penalti).','Kartu kuning berupa peringatan, kartu merah berarti pemain dikeluarkan. Ukuran lapangan internasional umumnya sekitar 100–110 × 64–75 m.']]],
+q:[['Induk organisasi sepak bola dunia adalah...',['FIFA','FIBA','FIVB','BWF'],0,'FIFA berdiri 21 Mei 1904. FIBA mengurus basket, FIVB voli, BWF bulu tangkis.'],
+['PSSI didirikan pada...',['19 April 1930','5 Mei 1951','22 Januari 1955','23 Oktober 1951'],0,'PSSI berdiri 19 April 1930 di Yogyakarta. Tanggal lain milik PBSI (5 Mei 1951), PBVSI (22 Januari 1955), dan PERBASI (23 Oktober 1951).'],
+['Lama waktu normal pertandingan sepak bola adalah...',['2 × 40 menit','2 × 45 menit','4 × 10 menit','3 × 30 menit'],1,'Dua babak, masing-masing 45 menit. Format 4 × 10 menit dipakai di basket.'],
+['Ukuran gawang sepak bola adalah...',['7,32 × 2,44 m','6,10 × 1,55 m','9 × 2,43 m','5 × 3 m'],0,'Lebar gawang 7,32 m dan tinggi 2,44 m.'],
+['Operan pendek yang akurat dilakukan dengan kaki bagian...',['Punggung kaki','Dalam','Tumit','Ujung jari kaki'],1,'Kaki bagian dalam punya bidang kontak luas sehingga arah bola mudah dikontrol. Punggung kaki lebih cocok untuk tendangan keras dan jauh.'],
+['Pemain yang boleh memegang bola dengan tangan di area penalti sendiri adalah...',['Bek','Penjaga gawang','Gelandang','Semua pemain'],1,'Hanya penjaga gawang. Pemain lain yang menyentuh bola dengan tangan atau lengan dianggap melakukan handball.'],
+['Jumlah pemain sepak bola tiap tim di lapangan (termasuk kiper) adalah...',['9','10','11','12'],2,'Satu tim 11 pemain, termasuk penjaga gawang.'],
+['Lemparan ke dalam dilakukan dengan...',['Satu tangan','Dua tangan dari belakang kepala','Kaki','Dada'],1,'Dua tangan dari belakang kepala dengan kedua kaki menyentuh tanah. Satu tangan dianggap pelanggaran.'],
+['Pendiri dan ketua pertama PSSI adalah...',['Soeratin Sosrosoegondo','James Naismith','Jules Rimet','Rochdi Partaatmadja'],0,'Ir. Soeratin Sosrosoegondo. Jules Rimet menggagas Piala Dunia, sedangkan Rochdi Partaatmadja ketua pertama PBSI.'],
+['Bagian kepala yang mengenai bola saat menyundul adalah...',['Dahi','Ubun-ubun','Pelipis','Belakang kepala'],0,'Dahi adalah bidang yang datar dan kuat sehingga arah bola lebih terkontrol.']]},
+{id:'bugar',n:'Kebugaran jasmani',s:'Komponen, tes, prinsip latihan',c:'#8a3b5c',
+f:[['Komponen kesehatan','5'],['Komponen keterampilan','6'],['Prinsip FITT','4 unsur'],['Zona latihan','60–80% DNM'],['DNM','220 − usia'],['Pemanasan','5–10 menit']],
+m:[['Pengertian',['Kebugaran jasmani adalah kemampuan tubuh melakukan aktivitas sehari-hari secara efisien tanpa kelelahan berlebihan dan masih memiliki tenaga cadangan untuk keperluan lain.','Tujuan: menjaga kesehatan, meningkatkan kemampuan fisik, dan mencegah penyakit akibat kurang gerak.','Macam: kebugaran terkait kesehatan (health related fitness) dan kebugaran terkait keterampilan (skill related fitness).','Faktor yang memengaruhi: olahraga teratur, gizi seimbang, istirahat cukup, dan kebiasaan hidup sehat.','Cara membangun: berlatih dengan prinsip FITT dan overload, lalu mengukurnya dengan tes seperti lari, sit-up, dan sit and reach.']],
+['Organisasi dan pengukuran',['Pembinaan olahraga nasional dinaungi Kemenpora dan KONI (Komite Olahraga Nasional Indonesia).','Di sekolah, kebugaran diukur dengan Tes Kesegaran Jasmani Indonesia (TKJI).']],
+['Komponen terkait kesehatan',['Daya tahan jantung-paru, kekuatan otot, daya tahan otot, kelentukan, dan komposisi tubuh.']],
+['Komponen terkait keterampilan',['Kecepatan, kelincahan, keseimbangan, koordinasi, daya ledak (power), dan waktu reaksi.']],
+['Macam tes dan cara kerjanya',['Lari 12 menit atau multistage: daya tahan jantung-paru.','Sit-up: daya tahan otot perut. Push-up: kekuatan dan daya tahan otot lengan.','Sit and reach: kelentukan. Shuttle run: kelincahan. Vertical jump: daya ledak tungkai.']],
+['Prinsip latihan',['FITT: Frekuensi (seberapa sering), Intensitas (seberapa berat), Time (durasi), Type (jenis latihan).','Overload: beban dinaikkan bertahap. Reversibilitas: kebugaran menurun bila berhenti berlatih.','Urutan latihan: pemanasan, latihan inti, pendinginan.','Denyut nadi maksimal (DNM) = 220 − usia. Latihan jantung-paru dilakukan pada 60–80% DNM.']]],
+q:[['Tes sit and reach digunakan untuk mengukur...',['Kelentukan','Kecepatan','Daya tahan otot','Kelincahan'],0,'Sit and reach mengukur kelentukan otot paha belakang dan punggung bawah. Kelincahan diukur dengan shuttle run.'],
+['Shuttle run mengukur komponen...',['Daya tahan','Kelincahan','Kelentukan','Daya ledak'],1,'Lari bolak-balik dengan perubahan arah cepat menilai kelincahan. Daya ledak tungkai diukur dengan vertical jump.'],
+['FITT adalah singkatan dari...',['Frekuensi, Intensitas, Time, Type','Fisik, Intensitas, Teknik, Tujuan','Frekuensi, Isi, Tempo, Target','Fokus, Intensitas, Time, Tenaga'],0,'FITT: Frekuensi (seberapa sering), Intensitas (seberapa berat), Time (durasi), dan Type (jenis latihan).'],
+['Denyut nadi maksimal anak berusia 15 tahun adalah...',['195','205','215','235'],1,'DNM = 220 − usia = 220 − 15 = 205. Angka 235 muncul jika usia salah ditambahkan, bukan dikurangkan.'],
+['Prinsip overload dalam latihan berarti...',['Beban latihan ditingkatkan bertahap','Berlatih sebanyak mungkin sekaligus','Berlatih satu jenis saja','Berhenti saat mulai lelah'],0,'Overload berarti beban dinaikkan sedikit demi sedikit agar tubuh beradaptasi. Memaksakan beban besar sekaligus justru memicu cedera.'],
+['Tujuan pendinginan setelah latihan adalah...',['Menaikkan denyut nadi','Mengembalikan kondisi tubuh ke normal secara bertahap','Menambah beban latihan','Menggantikan pemanasan'],1,'Pendinginan menurunkan denyut nadi dan suhu tubuh bertahap, mengurangi pusing dan kaku otot. Menyiapkan tubuh agar denyut naik adalah tugas pemanasan.'],
+['Lari 12 menit terutama mengukur...',['Daya tahan jantung-paru','Kelentukan','Daya ledak','Kelincahan'],0,'Lari dalam waktu panjang menguji daya tahan jantung-paru. Kelentukan diukur dengan sit and reach.'],
+['Vertical jump mengukur...',['Daya ledak tungkai','Kelentukan','Daya tahan otot perut','Keseimbangan'],0,'Loncat tegak menguji daya ledak otot tungkai. Daya tahan otot perut diukur dengan sit-up.'],
+['Berikut yang termasuk komponen kebugaran terkait kesehatan adalah...',['Kelincahan','Kelentukan','Kecepatan','Daya ledak'],1,'Kelentukan termasuk komponen kesehatan. Kelincahan, kecepatan, dan daya ledak termasuk komponen keterampilan.'],
+['Urutan latihan yang benar adalah...',['Inti, pemanasan, pendinginan','Pemanasan, inti, pendinginan','Pendinginan, inti, pemanasan','Pemanasan, pendinginan, inti'],1,'Pemanasan menyiapkan tubuh, latihan inti melatih kemampuan, pendinginan memulihkan tubuh.']]},
+{id:'bulu',n:'Bulu tangkis',s:'Pengertian, ukuran, teknik',c:'#8a6d12',
+f:[['Lapangan ganda','13,40 × 6,10 m'],['Lebar tunggal','5,18 m'],['Tinggi net','1,55 m (tiang)'],['Poin game','21, rally point'],['Menang','2 dari 3 game'],['Poin maksimal','30']],
+m:[['Pengertian',['Bulu tangkis (badminton) adalah permainan raket yang dimainkan dua pemain (tunggal) atau dua pasang (ganda) yang dipisahkan net. Pemain memukul kok agar jatuh di bidang lawan dan mencegahnya jatuh di bidang sendiri.','Ciri khas: memakai raket dan kok (shuttlecock) berbulu atau sintetis, biasanya dimainkan di dalam ruangan agar kok tidak terganggu angin.','Macam nomor: tunggal putra, tunggal putri, ganda putra, ganda putri, dan ganda campuran.','Manfaat: melatih kelincahan, kecepatan reaksi, refleks, dan daya tahan.']],
+['Sejarah singkat',['Berakar dari permainan Poona di India yang dibawa tentara Inggris ke Inggris. Nama badminton berasal dari Badminton House, kediaman Duke of Beaufort.','Federasi dunia IBF berdiri tahun 1934, kini bernama BWF.']],
+['Organisasi',['BWF (Badminton World Federation): induk organisasi dunia.','PBSI (Persatuan Bulu Tangkis Seluruh Indonesia): berdiri 5 Mei 1951 di Bandung.']],
+['Macam dan cara teknik dasar',['Grip: forehand dan backhand.','Servis: pendek dan panjang, dilakukan menyilang (diagonal).','Lob: pukulan tinggi dan jauh ke belakang lawan. Clear: serupa lob, dipakai bertahan.','Dropshot: pukulan halus, kok jatuh dekat net.','Smash: pukulan keras menukik ke bawah.','Netting: pukulan tipis di dekat net.']],
+['Peraturan pokok',['Satu game sampai 21 poin dengan selisih 2, maksimal 30 poin. Pemenang adalah yang menang 2 dari 3 game.','Kok yang jatuh tepat di garis dianggap masuk.']]],
+q:[['Panjang lapangan bulu tangkis adalah...',['11,88 m','13,40 m','18 m','28 m'],1,'Panjang lapangan 13,40 m, lebar ganda 6,10 m dan lebar tunggal 5,18 m. 18 m dan 28 m adalah panjang lapangan voli dan basket.'],
+['Induk organisasi bulu tangkis Indonesia adalah...',['PBSI','PBVSI','PERBASI','PSSI'],0,'PBSI berdiri 5 Mei 1951 di Bandung. Organisasi dunianya BWF.'],
+['Satu game bulu tangkis dimenangkan dengan mencapai...',['11 poin','15 poin','21 poin (selisih 2)','25 poin'],2,'Sistem rally point sampai 21 dengan selisih 2, maksimal 30. Angka 25 adalah batas set voli.'],
+['Pukulan keras menukik ke bawah disebut...',['Lob','Dropshot','Smash','Netting'],2,'Smash keras dan menukik. Dropshot halus dan jatuh dekat net, lob tinggi ke belakang, netting tipis di dekat net.'],
+['Pukulan tinggi dan jauh ke belakang lapangan lawan disebut...',['Lob','Smash','Netting','Dropshot'],0,'Lob mengarahkan kok tinggi ke belakang lawan, dipakai bertahan atau mengulur waktu. Smash justru menukik ke bawah.'],
+['Tinggi net bulu tangkis di tiang adalah...',['1,55 m','2,43 m','2,24 m','1,24 m'],0,'Di tiang tingginya 1,55 m. Angka 2,43 m dan 2,24 m adalah tinggi net voli putra dan putri.'],
+['Lebar lapangan bulu tangkis untuk partai tunggal adalah...',['5,18 m','6,10 m','4,72 m','7,00 m'],0,'Tunggal 5,18 m, ganda 6,10 m. Angka 4,72 m adalah panjang bidang penerima servis tunggal.'],
+['Servis bulu tangkis dilakukan ke arah...',['Lurus','Menyilang (diagonal)','Bebas','Ke samping'],1,'Servis selalu menyilang ke bidang servis lawan.'],
+['Pukulan halus yang jatuh dekat net disebut...',['Dropshot','Smash','Lob','Clear'],0,'Dropshot halus dan jatuh dekat net. Smash keras menukik, lob dan clear tinggi ke belakang.'],
+['Induk organisasi bulu tangkis dunia adalah...',['FIFA','BWF','FIVB','FIBA'],1,'BWF (sebelumnya IBF, berdiri 1934). FIFA sepak bola, FIVB voli, FIBA basket.']]}
+];
+const SN={basket:'Basket',voli:'Voli',bola:'Sepak bola',bugar:'Kebugaran',bulu:'Bulu tangkis'};
+const DEC={basket:'<circle cx="100" cy="60" r="42"/><path d="M58 60h84M100 18v84M68 26q24 34 0 68M132 26q-24 34 0 68"/>',
+voli:'<circle cx="100" cy="60" r="42"/><path d="M100 18q-34 40 6 84M60 38q44 4 78 40M142 40q-42 0-74 34"/>',
+bola:'<circle cx="100" cy="60" r="42"/><path d="M100 40l18 13-7 21H89l-7-21zM100 40V18M118 53l22-9M111 74l13 20M89 74L76 94M82 53L60 44"/>',
+bugar:'<path d="M6 70h52l12-40 18 72 16-54 10 22h80"/>',
+bulu:'<path d="M100 98L76 40h48zM88 62h24M94 80h12"/><circle cx="100" cy="106" r="8"/><path d="M76 40q24-18 48 0"/>'};
+const COURT='<svg class="court draw" viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="292" height="172" rx="4"/><path d="M150 4v172M4 50h44v80H4M296 50h-44v80h44"/><circle cx="150" cy="90" r="30"/></svg>';
+const svg=(id,c)=>`<svg class="${c}" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DEC[id]}</svg>`;
+const $=s=>document.querySelector(s),M=$('#m'),PB=$('#pb'),R=document.documentElement.style;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let best={},mode='';
+try{best=JSON.parse(localStorage.getItem('pjok4')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('pjok4',JSON.stringify(best))}catch(e){}};
+const theme=c=>R.setProperty('--a',c||'#1f3a2e');
+const allQs=()=>D.flatMap(d=>d.q.map(q=>[q[0],q[1],q[2],q[3],d.id]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function show(h,m){mode=m||'';M.innerHTML=h;[...M.children].forEach((e,i)=>e.style.animationDelay=i*60+'ms');document.querySelectorAll('.draw *').forEach(e=>e.setAttribute('pathLength',100));document.querySelectorAll('.rv').forEach(e=>io.observe(e));scrollTo(0,0);prog()}
+function prog(){const h=document.documentElement,t=h.scrollHeight-h.clientHeight;PB.style.opacity=mode==='ch'?1:0;PB.style.width=(t>0?h.scrollTop/t*100:0)+'%'}
+addEventListener('scroll',prog,{passive:true});
+const redraw=el=>{el.classList.remove('draw');void el.getBoundingClientRect();el.classList.add('draw')};
+$('#brand').onclick=()=>home();$('#tb').onclick=()=>exam();
+function home(){
+ theme();
+ show(`<section class="hero">${COURT}<p class="kick">Pendidikan Jasmani</p><h1>Pahami olahraga bola, lalu uji dirimu.</h1><p class="sub">Baca materi tiap cabang dengan tenang, lalu uji pemahamanmu lewat simulasi ${allQs().length} soal. Setiap jawaban langsung dibahas.</p></section>
+ <div>${D.map((d,i)=>`<button class="row" data-id="${d.id}" style="--r:${d.c};animation-delay:${200+i*70}ms"><span class="num">0${i+1}</span><span><b>${d.n}</b><small>${d.s}</small></span>${svg(d.id,'ico')}</button>`).join('')}</div>
+ <button class="mix" id="mix"><span><b>Simulasi semua materi</b><small>${allQs().length} soal acak · nilai akhir dan rapor tiap bab${best.mix!=null?' · terbaik '+best.mix+'%':''}</small></span><i>→</i></button>`);
+ document.querySelectorAll('.row').forEach(b=>b.onclick=()=>chapter(b.dataset.id));
+ $('.court').onclick=e=>redraw(e.currentTarget);
+ $('#mix').onclick=()=>exam();
+}
+function chapter(id){
+ const k=D.findIndex(x=>x.id===id),d=D[k];theme(d.c);
+ show(`<div class="strip">${D.map((x,i)=>`<button class="${x.id===id?'on':''}" data-id="${x.id}" style="--r:${x.c}">0${i+1} ${SN[x.id]}</button>`).join('')}</div>
+ <div class="ch"><span class="gn">0${k+1}</span><div><p class="kick">Bab 0${k+1}</p><h1>${d.n}</h1></div>${svg(id,'dec draw')}</div>
+ <div class="sheet"><div class="facts">${d.f.map((x,j)=>`<button class="fact rv" style="transition-delay:${j*60}ms"><small>${x[0]}</small><b>${x[1]}</b></button>`).join('')}</div>
+ ${d.m.map((s,j)=>`<section class="rv"><h2>${s[0]}</h2>${j===0?`<p class="lead">${s[1][0]}</p>${s[1].length>1?`<ul>${s[1].slice(1).map(p=>`<li>${p}</li>`).join('')}</ul>`:''}`:s[1].length>1?`<ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul>`:`<p>${s[1][0]}</p>`}</section>`).join('')}
+ <div class="cta rv"><h2>Sudah paham?</h2><p>Uji dirimu dengan simulasi ${allQs().length} soal dari semua materi. Setiap jawaban langsung dibahas, dan di akhir ada nilai total serta rapor tiap bab.</p><button class="go" id="all">Mulai simulasi ${allQs().length} soal</button></div>
+ <div class="more rv"><p class="kick">Atau lanjut belajar</p><div class="chips">${D.filter(x=>x.id!==id).map(x=>`<button class="chip" data-id="${x.id}" style="--r:${x.c}">${x.n}</button>`).join('')}</div></div></div>`,'ch');
+ document.querySelectorAll('.strip button,.chip').forEach(b=>b.onclick=()=>chapter(b.dataset.id));
+ const on=$('.strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+ $('.dec').onclick=e=>redraw(e.currentTarget);
+ document.querySelectorAll('.fact').forEach(f=>f.onclick=()=>{f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');vib(8)});
+ $('#all').onclick=()=>exam();
+}
+function exam(){
+ theme();
+ const qs=shuf(allQs()).map(q=>{const s=shuf(q[1].map((t,k)=>[t,k===q[2]]));return [q[0],s.map(x=>x[0]),s.findIndex(x=>x[1]),q[3],q[4]]});
+ const n=qs.length,by={};D.forEach(d=>by[d.id]=[0,0]);
+ let i=0,sc=0,st=0,bs=0,wr=[];const t0=Date.now();
+ function draw(){
+  const q=qs[i],c=D.find(x=>x.id===q[4]);
+  show(`<div class="qh"><button class="x" id="x" aria-label="Keluar dari simulasi">✕</button><div class="pgs"><b style="width:${i/n*100}%"></b></div><span class="stk" id="stk">${st>1?'Beruntun '+st+' · ':''}${i+1}/${n}</span></div>
+  <div class="qa"><span class="tag" style="--r:${c.c}">${c.n}</span><h2>${q[0]}</h2><div class="opts">${q[1].map((o,k)=>`<button class="opt" data-k="${k}" style="animation-delay:${100+k*70}ms"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}</div><div id="fb"></div></div>`,'q');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('.pgs b');if(b)b.style.width=(i+1)/n*100+'%'}));
+  $('#x').onclick=home;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ }
+ function pick(k){
+  const q=qs[i],ok=k===q[2];by[q[4]][1]++;
+  if(ok){sc++;st++;bs=Math.max(bs,st);by[q[4]][0]++;vib(10)}else{st=0;wr.push([q,k]);vib([25,35,25])}
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===q[2]?'ok':j===k?'no':'dim')});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Tepat.':'Belum tepat.'}</strong><p>${ok?'':`Jawabanmu <u>${q[1][k]}</u> kurang tepat. Yang benar: <b>${q[1][q[2]]}</b>. `}${q[3]}</p><button class="go" id="nx">${i+1<n?'Soal berikutnya':'Lihat hasil akhir'}</button></div>`;
+  $('#nx').onclick=()=>{i++;i<n?draw():end()};
+  $('.fb').scrollIntoView({behavior:'smooth',block:'end'});
+ }
+ function end(){
+  const p=Math.round(sc/n*100),sec=Math.round((Date.now()-t0)/1000);
+  if(best.mix==null||p>best.mix){best.mix=p;sv()}
+  const rk=p>=90?'Luar biasa':p>=75?'Siap menghadapi ujian':p>=60?'Hampir siap':'Masih perlu belajar lagi';
+  const weak=D.map(d=>[d,by[d.id][0]/by[d.id][1]]).sort((a,b)=>a[1]-b[1])[0];
+  show(`<div class="res"><p class="kick">Hasil simulasi ${n} soal</p><div class="ring"><svg width="200" height="200"><circle class="t" cx="100" cy="100" r="90"/><circle class="v" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5"/></svg><strong id="num">0</strong></div><div class="rank">${rk}</div>
+  <div class="stats"><div class="stat"><b>${sc}</b><small>Benar</small></div><div class="stat"><b>${n-sc}</b><small>Salah</small></div><div class="stat"><b>${bs}x</b><small>Beruntun</small></div><div class="stat"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><small>Waktu</small></div></div></div>
+  <div class="panel"><h2>Rapor tiap bab</h2>${D.map(d=>`<div class="bar" style="--c:${d.c}"><span>${SN[d.id]}</span><i><b data-w="${by[d.id][0]/by[d.id][1]*100}"></b></i><em style="font-style:normal">${by[d.id][0]}/${by[d.id][1]}</em></div>`).join('')}${weak[1]<1?`<button class="go" id="wk" style="margin-top:16px">Pelajari lagi: ${weak[0].n}</button>`:''}</div>
+  ${wr.length?`<div class="panel"><details><summary>Lihat ${wr.length} soal yang salah</summary>${wr.map(w=>`<div class="rvi"><b>${w[0][0]}</b><p>Jawabanmu: ${w[0][1][w[1]]}. Yang benar: <b>${w[0][1][w[0][2]]}</b>. ${w[0][3]}</p></div>`).join('')}</details></div>`:''}
+  <div class="acts"><button class="go" id="re">Ulangi simulasi</button><button class="ghost" id="bb">Kembali belajar</button></div>`,'r');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('.ring .v').style.strokeDashoffset=565.5*(1-p/100);document.querySelectorAll('.bar b').forEach(b=>b.style.width=b.dataset.w+'%')}));
+  const s0=performance.now(),tick=t=>{const f=Math.min((t-s0)/1500,1);$('#num').textContent=Math.round(p*(1-Math.pow(1-f,3)));if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  $('#re').onclick=exam;$('#bb').onclick=home;
+  const w=$('#wk');if(w)w.onclick=()=>chapter(weak[0].id);
+ }
+ draw();
+}
+home();
+</script>
+</body>
+</html>
